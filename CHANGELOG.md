@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.1a7](https://github.com/OpenVoiceOS/ovos-media-provider-bandcamp/tree/0.0.1a7) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-media-provider-bandcamp/compare/0.0.1a6...0.0.1a7)
+
+**Merged pull requests:**
+
+- fix: search Bandcamp without its name and score the results [\#9](https://github.com/OpenVoiceOS/ovos-media-provider-bandcamp/pull/9) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.1a6](https://github.com/OpenVoiceOS/ovos-media-provider-bandcamp/tree/0.0.1a6) (2026-12-07)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-media-provider-bandcamp/compare/0.0.1a5...0.0.1a6)
