@@ -13,6 +13,12 @@ The plugin wraps the [`py_bandcamp`](https://github.com/OpenJarbas/py_bandcamp) 
 
 The pipeline uses this routing to filter out non-music queries before it runs a network search.
 
+A request can name the service: "play Queen on Bandcamp". The provider searches without that name.
+The words are in `ovos_media_provider_bandcamp/locale/<language>/bandcamp.voc`. A language without
+that file uses the English one.
+
+The score compares the request with the title, the artist, or both together.
+
 ## Install
 
 ```bash
