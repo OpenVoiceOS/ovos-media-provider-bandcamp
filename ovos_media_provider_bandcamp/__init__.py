@@ -14,27 +14,22 @@ from typing import ClassVar, List, Optional, Set
 
 from ovos_spec_tools.resources import LocaleResources
 from ovos_utils.log import LOG
-from ovos_utils.parse import MatchStrategy, fuzzy_match
 
 from mediavocab import Entity, MediaType, Release, Signals
+from mediavocab.text import fuzzy_ratio, token_sort_ratio
 
 from ovos_plugin_manager.templates.media_provider import MediaProvider
 
 from py_bandcamp import BandCamp
 
 
-def _confidence(query: str, title: str, artist: str = "") -> float:
+def _confidence(query: str, title: str, artist: str) -> float:
     """How well ``query`` matches a title, an artist, or both together, 0.0-1.0.
 
     A title or an artist alone gets 0.9 at most: many songs have the name of something else.
     """
-    query, title, artist = query.lower(), (title or "").lower(), (artist or "").lower()
-    score = 0.9 * fuzzy_match(query, title)
-    if artist:
-        score = max(score, 0.9 * fuzzy_match(query, artist),
-                    fuzzy_match(query, f"{title} {artist}",
-                                strategy=MatchStrategy.TOKEN_SORT_RATIO))
-    return score
+    alone = max(fuzzy_ratio(query, title), token_sort_ratio(query, title), fuzzy_ratio(query, artist))
+    return max(0.9 * alone, token_sort_ratio(query, f"{title} {artist}") if artist else 0.0)
 
 
 class BandcampMediaProvider(MediaProvider):

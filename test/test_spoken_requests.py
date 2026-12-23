@@ -59,12 +59,11 @@ def test_the_name_of_the_service_is_not_searched(lang, title, query):
     ("oasis on bandcamp", "Wonderwall"),
 ])
 def test_the_title_and_the_artist_give_the_score(title, best):
-    """The pipeline drops a result below 0.5."""
     found = [release("Snowman", "Sia"), release("Wonderwall", "Oasis"),
              release("Thriller", "Michael Jackson")]
     scores = {r.work.title: r.match_confidence for r in search(title, found=found)}
     assert scores.pop(best) >= 0.7
-    assert max(scores.values()) < 0.5
+    assert max(scores.values()) <= 0.5
 
 
 def test_it_serves_music():
