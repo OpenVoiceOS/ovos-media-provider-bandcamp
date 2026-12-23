@@ -10,7 +10,7 @@ helpers), so this provider is a thin routing/filtering shim over the public
 search API.
 """
 from os.path import dirname, join
-from typing import ClassVar, List, Optional, Set
+from typing import ClassVar, Dict, List, Optional, Set
 
 from ovos_spec_tools.resources import LocaleResources
 from ovos_utils.log import LOG
@@ -45,11 +45,21 @@ class BandcampMediaProvider(MediaProvider):
         self._locale = LocaleResources(join(dirname(__file__), "locale"))
         self.max_pages = self.config.get("max_pages", 1)
 
-    def _without_service(self, title: str, lang: str) -> str:
-        """``title`` without the name of the service: "queen on bandcamp" -> "queen"."""
+    def _queries(self, title: str, lang: str) -> List[str]:
+        """The texts to compare with a result: "queen on bandcamp" gives ["queen"].
+
+        Without a preposition the name can be a part of the title, so "bandcamp sessions"
+        gives itself and "sessions". Nothing for the name alone.
+        """
         # a language without the file uses the English one: it is a brand name
         voc_lang = lang if self._locale.voc_list("bandcamp", lang) else "en-US"
-        return " ".join(self._locale.remove_voc(title, "bandcamp", voc_lang).split())
+        title = " ".join(title.split())
+        short = " ".join(self._locale.remove_voc(title, "bandcamp", voc_lang).split())
+        with_preposition = tuple(f" {s}" for s in self._locale.voc_list("bandcamp", voc_lang)
+                                 if s != "bandcamp")
+        if not short or title.lower().endswith(with_preposition):
+            return [short] if short else []
+        return list(dict.fromkeys((title, short)))
 
     def search(self, signals: Signals, lang: str = "en-us", *,
                supported_playback_types: Optional[Set[str]] = None,
@@ -63,26 +73,29 @@ class BandcampMediaProvider(MediaProvider):
         artist/label hits (yielded as :class:`mediavocab.Entity`) are dropped —
         a MediaProvider returns playables, not identities.
         """
-        title = self._without_service(signals.title or "", lang)
         artist = (signals.artist or "").strip()
-        query = " ".join(p for p in (artist, title) if p).strip()
-        if not query:
-            return []
+        queries = self._queries(signals.title or "", lang)
+        if artist:
+            queries = [f"{artist} {q}".strip() for q in queries or [""]]
 
-        results: List[Release] = []
+        found: Dict[str, Release] = {}
         try:
-            for item in BandCamp.search(query, albums=True, tracks=True,
-                                        artists=False, labels=False,
-                                        max_pages=self.max_pages):
-                if isinstance(item, Release):
-                    credits = item.work.credits
-                    item.match_confidence = _confidence(
-                        query, item.work.title, credits[0].entity.name if credits else "")
-                    results.append(item)
-                elif isinstance(item, Entity):
-                    # artist/label identity hits are not playable
-                    continue
+            for query in queries:
+                for item in BandCamp.search(query, albums=True, tracks=True,
+                                            artists=False, labels=False,
+                                            max_pages=self.max_pages):
+                    if isinstance(item, Release):
+                        credits = item.work.credits
+                        name = credits[0].entity.name if credits else ""
+                        # one point less for the second text: on a tie the full title wins
+                        item.match_confidence = max(
+                            0.0, *(_confidence(q, item.work.title, name) - i / 100
+                                   for i, q in enumerate(queries)))
+                        found.setdefault(item.uri, item)
+                    elif isinstance(item, Entity):
+                        # artist/label identity hits are not playable
+                        continue
         except Exception:
             LOG.exception("Bandcamp search failed")
             return []
-        return results
+        return list(found.values())

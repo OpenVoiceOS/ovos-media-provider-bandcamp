@@ -41,8 +41,6 @@ def sent(title, lang):
     ("da-DK", "queen på bandcamp", "queen"),
     ("pl-PL", "queen na bandcamp", "queen"),
     ("ru-RU", "queen на bandcamp", "queen"),
-    ("eu-ES", "queen bandcamp", "queen"),
-    ("en-US", "bandcamp queen", "queen"),
     ("en-US", "bandcamp", None),
     ("en-US", "queen", "queen"),
     ("en-US", "queen on band camp", "queen"),
@@ -68,3 +66,16 @@ def test_the_title_and_the_artist_give_the_score(title, best):
 
 def test_it_serves_music():
     assert BandcampMediaProvider.SERVED_MEDIA == {MediaType.MUSIC}
+
+
+@pytest.mark.parametrize("title,best", [
+    ("bandcamp sessions", "Bandcamp Sessions"),
+    ("sessions on bandcamp", "Sessions"),
+    ("sessions", "Sessions"),
+    ("bandcamp thriller", "Thriller"),
+])
+def test_a_title_can_contain_the_name_of_the_service(title, best):
+    found = [release("Sessions", "Sia"), release("Bandcamp Sessions", "Oasis"),
+             release("Thriller", "Michael Jackson")]
+    results = search(title, found=found)
+    assert max(results, key=lambda r: r.match_confidence).work.title == best
