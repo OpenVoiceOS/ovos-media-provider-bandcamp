@@ -19,6 +19,8 @@ classifiers = [
 dependencies = [
     "mediavocab>=1.0.0",
     "ovos-plugin-manager>=2.8.0a1",
+    "ovos-spec-tools>=0.4.0a1",
+    "ovos-utils>=0.2.1",
     "py_bandcamp>=0.10.0",
 ]
 
@@ -33,6 +35,9 @@ Homepage = "https://github.com/OpenVoiceOS/ovos-media-provider-bandcamp"
 
 [tool.setuptools.dynamic]
 version = { attr = "ovos_media_provider_bandcamp.version.__version__" }
+
+[tool.setuptools.package-data]
+ovos_media_provider_bandcamp = ["locale/*/*.voc"]
 
 [tool.setuptools.packages.find]
 include = ["ovos_media_provider_bandcamp*"]
