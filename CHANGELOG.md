@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.1a8](https://github.com/OpenVoiceOS/ovos-media-provider-bandcamp/tree/0.0.1a8) (2026-12-24)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-media-provider-bandcamp/compare/0.0.1a7...0.0.1a8)
+
+**Merged pull requests:**
+
+- fix: raise the floor of ovos-spec-tools to 1.10.7a1 [\#10](https://github.com/OpenVoiceOS/ovos-media-provider-bandcamp/pull/10) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.1a7](https://github.com/OpenVoiceOS/ovos-media-provider-bandcamp/tree/0.0.1a7) (2026-12-23)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-media-provider-bandcamp/compare/0.0.1a6...0.0.1a7)
