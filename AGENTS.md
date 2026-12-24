@@ -35,4 +35,9 @@ python3 docs/check_examples.py
 - `SERVED_MEDIA` is music only. `test_it_serves_music` enforces it.
 - The service name is not searched. `test_the_name_of_the_service_is_not_searched` holds a case for each language file.
 - Package data holds `locale/*/*.voc` only. Another kind of locale file needs a change in `pyproject.toml`.
+
+## Releases
+
 - A merged pull request to `dev` publishes an alpha release (`release_workflow.yml`).
+  A pull request that changes only documentation publishes none. `docs/check_examples.py` is not documentation.
+  A pull request from `allcontributors[bot]` or `pre-commit-ci[bot]` also publishes none.

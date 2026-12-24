@@ -52,7 +52,9 @@ It keeps at most 50 results from one provider search.
 
 A result holds the address of a Bandcamp page, not of an audio file.
 The player needs `ovos-ocp-bandcamp-plugin` to get the audio from the page.
-That plugin accepts an address that contains `bandcamp.`, so it does not accept a page on a domain of the artist.
+That plugin accepts an address that contains `bandcamp.` or starts with `bandcamp`.
+This provider returns the plain address of the page.
+A page on a domain of the artist can have an address without `bandcamp.`, and that plugin does not accept it.
 For an album page, it gives one audio stream.
 
 ## Failures

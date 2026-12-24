@@ -54,7 +54,7 @@ The plugin needs no configuration. To change a value, put it in `mycroft.conf`:
 | Key | Default | Effect |
 | --- | --- | --- |
 | `enabled` | `true` | `false` stops the pipeline from loading the plugin. |
-| `max_pages` | `1` | The most pages of Bandcamp search results that one search reads. |
+| `max_pages` | `1` | The most pages of Bandcamp search results that the plugin reads for each text that it searches. |
 
 The pipeline also reads a top-level `media_providers` block, but only when its own block has no `media_providers` key.
 More pages need more requests to Bandcamp.
