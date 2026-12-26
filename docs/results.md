@@ -40,8 +40,9 @@ The list is not in the order of the score.
 
 The score compares the searched text with the title, the artist, and both together.
 
-- The title alone or the artist alone gives 0.9 at most.
-- The title and the artist together can give 1.0.
+- The comparison with the title or with the artist gives 0.9 at most.
+- The comparison with both together can give 1.0.
+- The score is the higher of these values. A request with only a long title can score more than 0.9 when the name of the artist is short.
 - When the plugin searches for two texts, a match with the second text loses 0.01.
 
 The plugin does not remove results with a low score.
@@ -57,7 +58,10 @@ That plugin accepts an address that contains `bandcamp.` or starts with `bandcam
 This provider returns the plain address of the page.
 A page on a domain of the artist can have an address without `bandcamp.`, and that plugin does not accept it.
 If no other stream extractor accepts the address, the player gets the address of the page, not of an audio file.
+[Issue 11](https://github.com/OpenVoiceOS/ovos-media-provider-bandcamp/issues/11) follows this limit.
+
 For an album page, `ovos-ocp-bandcamp-plugin` gives one audio stream, not the list of tracks.
+[Issue 12](https://github.com/OpenVoiceOS/ovos-media-provider-bandcamp/issues/12) follows this limit.
 
 ## Failures
 
