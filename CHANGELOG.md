@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.1a9](https://github.com/OpenVoiceOS/ovos-media-provider-bandcamp/tree/0.0.1a9) (2026-12-26)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-media-provider-bandcamp/compare/0.0.1a8...0.0.1a9)
+
+**Merged pull requests:**
+
+- docs: rewrite the README and add a docs folder [\#13](https://github.com/OpenVoiceOS/ovos-media-provider-bandcamp/pull/13) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.1a8](https://github.com/OpenVoiceOS/ovos-media-provider-bandcamp/tree/0.0.1a8) (2026-12-24)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-media-provider-bandcamp/compare/0.0.1a7...0.0.1a8)
